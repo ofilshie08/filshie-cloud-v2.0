@@ -1,0 +1,238 @@
+
+:root {
+    --background: #080b0a;
+    --surface: #101613;
+    --surface-hover: #151f19;
+    --green: #39ff88;
+    --green-dim: #1caa5a;
+    --text: #e5eee8;
+    --muted: #77877d;
+    --border: #1d3025;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at top, #102019 0%, transparent 55%),
+        var(--background);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    padding: 60px 24px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.header h1 {
+    font-size: clamp(2.3rem, 7vw, 4.5rem);
+    font-weight: 700;
+    letter-spacing: -3px;
+    color: var(--green);
+    text-shadow: 0 0 25px #39ff8833;
+}
+
+.header h1 sub {
+    font-size: 0.3em;
+    vertical-align: sub;
+    margin-left: 8px;
+    color: var(--muted);
+    letter-spacing: 0;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 12px;
+}
+
+.status-section {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 35px;
+}
+
+.status-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 24px;
+    border: 1px solid var(--green-dim);
+    border-radius: 10px;
+    color: var(--green);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.status-button:hover {
+    background: #39ff8815;
+    border-color: var(--green);
+    box-shadow: 0 0 20px #39ff8822;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--green);
+}
+
+.arrow {
+    font-size: 1rem;
+}
+
+.notice {
+    color: var(--muted);
+    font-size: 0.75rem;
+    text-align: center;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+.notice-symbol {
+    color: var(--green);
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.service-card {
+    position: relative;
+    min-height: 190px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 9px;
+    text-decoration: none;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: 0.25s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    background: var(--surface-hover);
+    border-color: var(--green-dim);
+    box-shadow: 0 8px 30px #39ff8810;
+}
+
+.service-number {
+    position: absolute;
+    top: 17px;
+    right: 18px;
+    color: #52645a;
+    font-size: 0.7rem;
+}
+
+.service-icon {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    color: var(--green);
+}
+
+.service-icon svg {
+    width: 32px;
+    height: 32px;
+    stroke-width: 1.6;
+}
+
+.service-name {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.service-description {
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.service-arrow {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    color: var(--green);
+    opacity: 0;
+    transition: 0.2s ease;
+}
+
+.service-card:hover .service-arrow {
+    opacity: 1;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 55px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: #52645a;
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 40px 18px;
+    }
+
+    .services {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .service-card {
+        min-height: 165px;
+        padding: 17px;
+    }
+
+    footer {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@media (max-width: 360px) {
+    .services {
+        grid-template-columns: 1fr;
+    }
+}
+
+.footer-email {
+    color: #52645a;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.footer-email:hover {
+    color: var(--green);
+    text-shadow: 0 0 10px #39ff8866;
+    cursor: pointer;
+}
